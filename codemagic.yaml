@@ -7,11 +7,11 @@ workflows:
     scripts:
       - name: Install deps
         script: |
-          brew install cmake python3
+          brew install cmake python3 megatools
           pip3 install pycryptodome
       - name: Download game
         script: |
-          curl -L "https://drive.google.com/uc?export=download&id=19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m&confirm=t" -o game.zip
+          megadl "https://mega.nz/file/NAtS3DBI#j-Tq9OkAQ5Q52zPPXawxOBzzeC91fisghkqjOSVja8g" --path game.zip
       - name: Extract
         script: |
           unzip -q game.zip -d game_extracted || tar -xf game.zip -C game_extracted
