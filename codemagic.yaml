@@ -11,7 +11,7 @@ workflows:
           pip3 install pycryptodome gdown
       - name: Download game
         script: |
-          gdown "19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m" -O game.zip --fuzzy
+          gdown "https://drive.google.com/uc?id=19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m" -O game.zip
       - name: Extract
         script: |
           unzip -q game.zip -d game_extracted
