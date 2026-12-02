@@ -18,8 +18,10 @@ workflows:
           rm -rf game_extracted/__MACOSX
       - name: Build IPA
         script: |
+          echo "=== game_extracted contents ==="
+          find game_extracted -maxdepth 3 -type d
           GAME_DIR=$(find game_extracted -name "code" -type d | head -1 | xargs dirname)
-          echo "Found game at: $GAME_DIR"
+          echo "Game dir: $GAME_DIR"
           tools/ios/build-ipa.sh --game "$GAME_DIR" --no-content -o build/ios/WindWakerHD.ipa
     artifacts:
       - build/ios/WindWakerHD.ipa
