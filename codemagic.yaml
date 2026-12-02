@@ -14,7 +14,8 @@ workflows:
           megadl "https://mega.nz/file/NAtS3DBI#j-Tq9OkAQ5Q52zPPXawxOBzzeC91fisghkqjOSVja8g" --path game.zip
       - name: Extract
         script: |
-          unzip -q game.zip -d game_extracted || tar -xf game.zip -C game_extracted
+          unzip -q game.zip -d game_extracted
+          rm -rf game_extracted/__MACOSX
       - name: Build IPA
         script: |
           GAME_DIR=$(find game_extracted -name "code" -type d | head -1 | xargs dirname)
