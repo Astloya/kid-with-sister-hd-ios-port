@@ -8,13 +8,12 @@ workflows:
       - name: Install deps
         script: |
           brew install cmake python3
-          pip3 install pycryptodome gdown --upgrade
+          pip3 install pycryptodome
       - name: Download game
         script: |
-          gdown --id 19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m -O game.zip
+          curl -L "https://drive.google.com/uc?export=download&id=19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m&confirm=t" -o game.zip
       - name: Extract
         script: |
-          file game.zip
           unzip -q game.zip -d game_extracted || tar -xf game.zip -C game_extracted
       - name: Build IPA
         script: |
