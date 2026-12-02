@@ -8,10 +8,9 @@ workflows:
       - name: Install deps
         script: |
           brew install cmake python3
-          pip3 install pycryptodome gdown
-            - name: Download game
+          pip3 install pycryptodome gdown --upgrade
+      - name: Download game
         script: |
-          pip3 install gdown --upgrade
           gdown --id 19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m -O game.zip
       - name: Extract
         script: |
