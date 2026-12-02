@@ -1,0 +1,22 @@
+workflows:
+  build-ipa:
+    name: Build Wind Waker IPA
+    max_build_duration: 60
+    environment:
+      xcode: 15.4
+    scripts:
+      - name: Install deps
+        script: |
+          brew install cmake python3
+          pip3 install pycryptodome gdown
+      - name: Download game
+        script: |
+          gdown "19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m" -O game.zip --fuzzy
+      - name: Extract
+        script: |
+          unzip -q game.zip -d game_extracted
+      - name: Build IPA
+        script: |
+          tools/ios/build-ipa.sh --game game_extracted --no-content -o build/ios/WindWakerHD.ipa
+    artifacts:
+      - build/ios/WindWakerHD.ipa
