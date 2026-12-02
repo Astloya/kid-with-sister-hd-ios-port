@@ -9,12 +9,14 @@ workflows:
         script: |
           brew install cmake python3
           pip3 install pycryptodome gdown
-      - name: Download game
+            - name: Download game
         script: |
-          gdown "https://drive.google.com/uc?id=19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m" -O game.zip
+          pip3 install gdown --upgrade
+          gdown --id 19f5ZJWvrCMbXxMeOhMypFil2Tg_qhB5m -O game.zip
       - name: Extract
         script: |
-          unzip -q game.zip -d game_extracted
+          file game.zip
+          unzip -q game.zip -d game_extracted || tar -xf game.zip -C game_extracted
       - name: Build IPA
         script: |
           tools/ios/build-ipa.sh --game game_extracted --no-content -o build/ios/WindWakerHD.ipa
