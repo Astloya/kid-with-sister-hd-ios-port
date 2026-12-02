@@ -17,6 +17,8 @@ workflows:
           unzip -q game.zip -d game_extracted || tar -xf game.zip -C game_extracted
       - name: Build IPA
         script: |
-          tools/ios/build-ipa.sh --game game_extracted --no-content -o build/ios/WindWakerHD.ipa
+          GAME_DIR=$(find game_extracted -name "code" -type d | head -1 | xargs dirname)
+          echo "Found game at: $GAME_DIR"
+          tools/ios/build-ipa.sh --game "$GAME_DIR" --no-content -o build/ios/WindWakerHD.ipa
     artifacts:
       - build/ios/WindWakerHD.ipa
